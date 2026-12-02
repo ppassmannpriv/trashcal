@@ -1,9 +1,23 @@
-const CACHE = 'abfuhrkalender-2027-f63d4e9146';
+const CACHE = 'abfuhrkalender-2027-b5f18d3d49';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css',
+  './css/tokens.css',
+  './css/base.css',
+  './css/controls.css',
+  './css/overview.css',
+  './css/agenda.css',
+  './css/info.css',
   './app.js',
+  './js/waste-types.js',
+  './js/dates.js',
+  './js/dom.js',
+  './js/state.js',
+  './js/schedule.js',
+  './js/render-place.js',
+  './js/render-schedule.js',
+  './js/render-info.js',
+  './js/ics.js',
   './data/kalender.js',
   './manifest.webmanifest',
   './icons/icon.svg',
@@ -35,7 +49,12 @@ self.addEventListener('fetch', (event) => {
         return response;
       });
       if (!cached) return fresh;
-      event.waitUntil(fresh.catch(() => cached));
+      event.waitUntil(
+        fresh.catch((error) => {
+          if (!(error instanceof TypeError)) throw error;
+          return cached;
+        }),
+      );
       return cached;
     }),
   );

@@ -1,0 +1,122 @@
+.info details {
+  border-bottom: 1px solid var(--line);
+}
+
+.info details:first-of-type {
+  border-top: 1px solid var(--line);
+}
+
+.info summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.info summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-right: 2px solid var(--ink-2);
+  border-bottom: 2px solid var(--ink-2);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.info details[open] summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.info-body {
+  display: grid;
+  gap: var(--s-3);
+  padding-bottom: var(--s-5);
+  max-width: 65ch;
+}
+
+.plain {
+  margin: 0;
+  padding-left: 1.25em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stops {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+}
+
+.stops th,
+.stops td {
+  padding: var(--s-2) var(--s-3) var(--s-2) 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.stops th {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.stops td:last-child {
+  overflow-wrap: anywhere;
+}
+
+.stops td:first-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.contacts {
+  display: grid;
+  gap: var(--s-4);
+  margin: 0;
+}
+
+.contacts dt {
+  font-weight: 600;
+}
+
+.contacts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.contact-note {
+  display: block;
+  margin-top: var(--s-1);
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+}
+
+.footer {
+  margin-top: var(--s-8);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  color: var(--ink-2);
+  max-width: 75ch;
+}
+
+.noscript {
+  max-width: 40rem;
+  margin: var(--s-7) auto;
+  padding: 0 var(--s-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info summary::after {
+    transition: none;
+  }
+}

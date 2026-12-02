@@ -5,7 +5,8 @@
   "description": "Mobilfreundlicher Abfuhrkalender der Gemeinde Blankenheim (statische Web-App) samt Extraktionsskript für das Kalender-PDF.",
   "scripts": {
     "extract": "node tools/extract-calendar.mjs",
-    "serve": "python3 -m http.server 8000"
+    "serve": "python3 -m http.server 8000",
+    "test": "bun test --timeout 30000 ./tests"
   },
   "devDependencies": {
     "pdfjs-dist": "4.10.38"

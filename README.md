@@ -19,10 +19,16 @@ npm run serve        # entspricht: python3 -m http.server 8000
 
 Dann <http://localhost:8000> öffnen. Mit `?datum=2027-03-15` lässt sich ein anderes „heute“ simulieren.
 
+## Testen
+
+```sh
+npm test             # braucht Bun: App im Headless-Browser, Skript gegen einen PDF-Ausschnitt in tests/fixtures/
+```
+
 ## Veröffentlichen
 
 Den Ordner auf einen statischen Hoster legen (GitHub Pages, Netlify, eigener Webspace). Nötig sind nur
-`index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, `data/` und `icons/`.
+`index.html`, `app.js`, `js/`, `css/`, `sw.js`, `manifest.webmanifest`, `data/` und `icons/`.
 Offline-Modus und „Zum Homescreen hinzufügen“ funktionieren nur über HTTPS.
 
 ## Neuer Kalender (einmal im Jahr)
@@ -40,8 +46,8 @@ und erhöht die Cache-Version in `sw.js`, damit installierte Apps die neuen Date
 1. **Hinweise am Ende der Ausgabe lesen.** Punkte mit „PRÜFEN“ brauchen einen Blick ins PDF.
 2. **Kontakte prüfen.** Telefonnummern und AWZ-Öffnungszeiten stehen zu unregelmäßig im PDF; das Skript übernimmt
    sie aus der bisherigen `data/kalender.js`. Abweichungen dort von Hand ändern (nur im Block `contacts`).
-3. **Feste Texte prüfen**, die nicht aus dem PDF kommen: Bereitstellung bis 6:00 Uhr (`index.html`, `app.js`) und
-   die Grüngut-Regeln samt Entsorger in `renderInfo` (`app.js`).
+3. **Feste Texte prüfen**, die nicht aus dem PDF kommen: Bereitstellung bis 6:00 Uhr (`index.html`,
+   `js/render-schedule.js`) und die Grüngut-Regeln samt Entsorger in `renderInfo` (`js/render-info.js`).
 4. **Ansehen:** `npm run serve`, dann z. B. `http://localhost:8000/?datum=2028-01-10` und ein paar Orte durchklicken.
 5. Hochladen.
 
@@ -64,9 +70,9 @@ lokale Datei übergeben wird, `--out <Datei>` ändert das Ziel.
 Das Skript schreibt nichts, solange etwas nicht eindeutig ist, und nennt den Grund:
 
 - **„Unbekannte Einträge im Kalender“** – ein neuer Feiertag oder Hinweistext. Den Text in
-  `tools/extract-calendar.mjs` unter `HOLIDAYS` (Feiertag) oder `NOTES` (Hinweis mit Abfallart) ergänzen.
+  `tools/calendar/cell-entries.mjs` unter `HOLIDAYS` (Feiertag) oder `NOTES` (Hinweis mit Abfallart) ergänzen.
 - **„Erwartet 12 Monatsspalten“ / „Wochentage passen nicht zum Jahr“** – das Layout hat sich grundlegend geändert.
-  Dann die Funktionen `readGrid` und `readCells` anpassen.
+  Dann `readGrid` und `readCells` in `tools/calendar/grid.mjs` anpassen.
 - **Download fehlgeschlagen** – PDF im Browser herunterladen und den Dateipfad übergeben (mit `--source-url`).
 
 ## Daten
@@ -85,9 +91,12 @@ Auffälligkeiten im Kalender 2027 (das Skript meldet solche Fälle automatisch):
 
 | Datei | Inhalt |
 |---|---|
-| `index.html`, `styles.css`, `app.js` | Die App |
+| `index.html`, `app.js` | Seite und Verdrahtung |
+| `js/` | App-Logik: Datumswerte, Zustand, Terminauswahl, Darstellung, `.ics`-Export |
+| `css/` | Styles, in der Reihenfolge der Links in `index.html` |
 | `data/kalender.js` | Erzeugte Daten des aktuellen Jahres |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline-Modus und Homescreen |
-| `tools/extract-calendar.mjs` | Extraktionsskript |
+| `tools/extract-calendar.mjs`, `tools/calendar/` | Extraktionsskript und seine Module |
+| `tests/` | Tests für App und Skript, PDF-Ausschnitt als Fixture |
 | `DESIGN.md` | Farben, Typografie, Layout und Zustände der Oberfläche |
 | `AGENTS.md` | Hinweise für Coding-Agenten |
