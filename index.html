@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Abfuhrkalender – Gemeinde Blankenheim</title>
+  <meta name="description" content="Abfuhrtermine der Gemeinde Blankenheim nach Ortschaft: Restmüll, Biotonne, Gelbe Tonne, Altpapier, Grüngut und Sondermüll.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <h1>Abfuhrkalender <span id="year"></span></h1>
+      <p class="muni">Gemeinde Blankenheim</p>
+    </header>
+
+    <main class="layout">
+      <section class="place" aria-label="Ort und Bezirke">
+        <label class="field-label" for="village">Ihr Ort</label>
+        <div class="select-wrap">
+          <select id="village" class="select">
+            <option value="">Ort wählen …</option>
+          </select>
+        </div>
+        <details class="districts" id="districts">
+          <summary>
+            <span id="district-summary"></span>
+            <span class="summary-action" id="district-action">ändern</span>
+          </summary>
+          <div class="district-fields">
+            <div>
+              <label class="field-label" for="rest-district">Restmüll</label>
+              <div class="select-wrap">
+                <select id="rest-district" class="select"></select>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="papier-district">Altpapier</label>
+              <div class="select-wrap">
+                <select id="papier-district" class="select"></select>
+              </div>
+            </div>
+          </div>
+        </details>
+        <p class="note" id="district-note" hidden></p>
+        <p class="note" id="storage-note" hidden>Ihre Auswahl kann in diesem Browser nicht gespeichert werden, zum Beispiel im privaten Modus.</p>
+      </section>
+
+      <section class="next" id="next" aria-live="polite"></section>
+
+      <section class="by-type" aria-labelledby="by-type-title">
+        <h2 class="section-title" id="by-type-title">Je Abfallart</h2>
+        <ul class="type-list" id="type-list"></ul>
+      </section>
+
+      <section class="agenda" aria-labelledby="agenda-title">
+        <div class="agenda-head">
+          <h2 class="section-title" id="agenda-title">Alle Termine</h2>
+          <button type="button" class="btn" id="ics" title="Lädt eine Kalenderdatei (.ics) mit den angezeigten Abfallarten herunter">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
+            Zum Kalender hinzufügen
+          </button>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Abfallarten anzeigen"></div>
+        <p class="note" id="agenda-note" hidden>Restmüll und Altpapier erscheinen, sobald Sie Ihren Ort gewählt haben.</p>
+        <button type="button" class="link-btn" id="toggle-past" hidden></button>
+        <div id="agenda-list"></div>
+      </section>
+
+      <section class="info" aria-labelledby="info-title">
+        <h2 class="section-title" id="info-title">Gut zu wissen</h2>
+        <details>
+          <summary>Bereitstellung</summary>
+          <div class="info-body">
+            <p>Müllgefäße, Sperrmüll, Elektrogroßgeräte und Grünschnitt müssen am Abfuhrtag bis spätestens 6:00 Uhr gut sichtbar am Straßenrand stehen.</p>
+            <p>Termine, die wegen eines Feiertags verschoben sind (im gedruckten Kalender mit * markiert), stehen hier mit dem Zusatz „verschoben wegen …“.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Sondermüll</summary>
+          <div class="info-body" id="info-sondermuell"></div>
+        </details>
+        <details>
+          <summary>Grüngut</summary>
+          <div class="info-body" id="info-gruengut"></div>
+        </details>
+        <details>
+          <summary>Kontakt</summary>
+          <div class="info-body" id="info-kontakt"></div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer"></footer>
+  </div>
+
+  <noscript>
+    <p class="noscript">Diese Seite braucht JavaScript. Den Abfuhrkalender veröffentlicht die
+      <a href="https://www.blankenheim.de/">Gemeinde Blankenheim</a> jedes Jahr in der Dezember-Ausgabe des Bürger-Magazins „Meine Gemeinde“.</p>
+  </noscript>
+</body>
+</html>
